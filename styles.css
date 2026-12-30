@@ -202,6 +202,9 @@ button { color: inherit; cursor: pointer; }
 .lyric-caption { margin-top: auto; margin-bottom: 62px; min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 20px; text-shadow: 0 3px 18px #000; }
 .lyric-caption span { color: #e5e6df; font-family: "DM Mono", monospace; font-size: 11px; margin-bottom: 8px; }
 .lyric-caption strong { max-width: 280px; color: var(--preview-text, #f7f7f2); font-size: 28px; line-height: 1.08; letter-spacing: -.04em; }
+.lyric-caption strong span { display: inline; color: inherit; font: inherit; margin: 0; text-shadow: inherit; transition: color .12s, opacity .12s; }
+.lyric-caption strong span.pending { color: rgba(255,255,255,.48); }
+.lyric-caption strong span.active { color: var(--preview-accent, #a8ff35); }
 .progress-area { position: absolute; left: 18px; right: 18px; bottom: 18px; }
 .progress-track { height: 2px; background: rgba(255,255,255,.24); overflow: hidden; }
 .progress-track i { display: block; width: 0; height: 100%; background: var(--preview-accent, #a8ff35); transition: width .1s linear; }

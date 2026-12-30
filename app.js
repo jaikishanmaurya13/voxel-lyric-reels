@@ -70,7 +70,15 @@ function updateCaption() {
   const position = Math.max(0, state.current - offset);
   const index = Math.min(state.lines.length - 1, Math.floor(position / usable * state.lines.length));
   const lineIndex = state.current < offset ? 0 : index;
-  $("#lyricCaption").innerHTML = `<span>${escapeHtml(state.lines[Math.max(0, lineIndex - 1)] || "VOXEL")}</span><strong>${escapeHtml(state.lines[lineIndex] || state.lines[0])}</strong>`;
+  const line = state.lines[lineIndex] || state.lines[0];
+  const words = line.split(/\s+/).filter(Boolean);
+  const segmentStart = offset + (lineIndex / state.lines.length) * usable;
+  const segmentLength = usable / state.lines.length;
+  const wordProgress = Math.max(0, Math.min(words.length - 1, Math.floor(((state.current - segmentStart) / segmentLength) * words.length)));
+  const wordMarkup = words.map((word, wordIndex) =>
+    `<span class="${wordIndex < wordProgress ? "active" : wordIndex === wordProgress ? "active" : "pending"}">${escapeHtml(word)}</span>`
+  ).join(" ");
+  $("#lyricCaption").innerHTML = `<span>${escapeHtml(state.lines[Math.max(0, lineIndex - 1)] || "VOXEL")}</span><strong>${wordMarkup}</strong>`;
 }
 
 function updateProgress() {
@@ -330,12 +338,12 @@ $("#clearMedia").addEventListener("click", () => {
 
 $("#autoGenerate").addEventListener("click", () => {
   const samples = [
-    "Neon in the rain",
-    "We found a way to feel again",
-    "Static in the skyline",
-    "I remember every light",
-    "Stay with me tonight",
-    "Before the morning arrives",
+    "Kinna sona",
+    "A moment in the rain",
+    "Every beat feels alive",
+    "The city turns to light",
+    "Stay close tonight",
+    "Let the feeling remain",
   ];
   $("#lyricsInput").value = samples.join("\n");
   parseLines();
@@ -368,4 +376,19 @@ audio.addEventListener("ended", () => setPlaying(false));
 
 makeWaveform();
 parseLines();
+
+audio.src = "./assets/kinna-sona-30-sec.mp3";
+$("#trackName").textContent = "Kinna Sona · 30 sec sample";
+$("#projectName").textContent = "Kinna Sona — 30 sec reel";
+makeWaveform(9);
+audio.addEventListener("loadedmetadata", () => {
+  state.duration = Number.isFinite(audio.duration) ? audio.duration : 30;
+  $("#trackTime").textContent = formatTime(state.duration);
+  $("#transportDuration").textContent = formatTime(state.duration);
+  $("#progressDuration").textContent = formatTime(state.duration);
+  renderLines();
+}, { once: true });
+state.accent = "#ffb35c";
+$("#phone").style.setProperty("--preview-accent", state.accent);
+
 requestAnimationFrame(animate);
