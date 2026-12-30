@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <title>Voxel — Lyric Reels Studio</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Voxel home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>VOXEL</span>
+      </a>
+      <div class="project-name"><span class="status-dot"></span><span id="projectName">Untitled reel</span></div>
+      <div class="header-actions">
+        <button class="icon-button" id="themeButton" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <button class="icon-button" id="undoButton" title="Undo" aria-label="Undo">↶</button>
+        <button class="export-button" id="exportButton"><span>Export reel</span><b>↗</b></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-panel panel">
+        <div class="panel-heading">
+          <span>Media</span>
+          <button class="mini-button" id="clearMedia" title="Clear media">×</button>
+        </div>
+
+        <label class="upload-card" id="audioUpload">
+          <input type="file" accept="audio/*" id="audioInput" />
+          <span class="upload-icon">♫</span>
+          <span><b>Upload audio</b><small>MP3, WAV or M4A</small></span>
+          <span class="upload-plus">＋</span>
+        </label>
+
+        <label class="upload-card" id="imageUpload">
+          <input type="file" accept="image/*" id="imageInput" />
+          <span class="upload-icon image-icon">▧</span>
+          <span><b>Add artwork</b><small>Optional background</small></span>
+          <span class="upload-plus">＋</span>
+        </label>
+
+        <div class="section-title"><span>Audio</span></div>
+        <div class="track-card" id="trackCard">
+          <button class="play-track" id="trackPlay" aria-label="Play">▶</button>
+          <div class="track-info">
+            <b id="trackName">No track loaded</b>
+            <div class="waveform" id="waveform" aria-label="Audio waveform"></div>
+          </div>
+          <span class="track-time" id="trackTime">0:00</span>
+        </div>
+
+        <div class="section-title"><span>Timing</span></div>
+        <div class="segmented" id="timingMode">
+          <button class="active" data-mode="auto">Auto sync</button>
+          <button data-mode="manual">Manual</button>
+        </div>
+
+        <div class="setting-row">
+          <label for="offsetInput">Start offset</label>
+          <div class="number-input"><input id="offsetInput" type="number" value="0.0" step="0.1" min="0" /><span>s</span></div>
+        </div>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="canvas-toolbar">
+          <div class="zoom-control"><button id="zoomOut">−</button><span id="zoomValue">72%</span><button id="zoomIn">＋</button></div>
+          <div class="ratio-control"><span>9:16</span><button title="Fit preview">⌗</button></div>
+        </div>
+        <div class="phone-wrap" id="phoneWrap">
+          <div class="phone" id="phone">
+            <canvas id="sceneCanvas" width="540" height="960"></canvas>
+            <div class="canvas-vignette"></div>
+            <div class="reel-meta">
+              <div class="reel-title" id="reelTitle">MIDNIGHT<br />MEMORY</div>
+              <div class="lyric-caption" id="lyricCaption">
+                <span>Neon in the rain</span>
+                <strong>We found a way to feel again</strong>
+              </div>
+              <div class="progress-area">
+                <div class="progress-track"><i id="progressBar"></i></div>
+                <div class="progress-meta"><span id="progressTime">0:00</span><span id="progressDuration">0:30</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="tabs" id="rightTabs">
+          <button class="active" data-tab="lyrics">Lyrics</button>
+          <button data-tab="style">Style</button>
+          <button data-tab="scene">Scene</button>
+        </div>
+
+        <div class="tab-content active" id="lyricsTab">
+          <div class="panel-heading compact">
+            <span>Lyric lines</span>
+            <button class="text-button" id="autoGenerate">Auto generate</button>
+          </div>
+          <textarea id="lyricsInput" spellcheck="false">Neon in the rain
+We found a way to feel again
+Static in the skyline
+I remember every light
+Stay with me tonight
+Before the morning arrives</textarea>
+          <div class="line-list" id="lineList"></div>
+        </div>
+
+        <div class="tab-content" id="styleTab">
+          <div class="section-title"><span>Typography</span></div>
+          <div class="control-grid">
+            <label>Font
+              <select id="fontSelect"><option value="Manrope">Manrope</option><option value="DM Mono">DM Mono</option><option value="Georgia">Serif</option></select>
+            </label>
+            <label>Size
+              <div class="range-row"><input id="fontSize" type="range" min="20" max="44" value="32" /><span id="fontSizeValue">32</span></div>
+            </label>
+          </div>
+          <div class="section-title"><span>Colors</span></div>
+          <div class="color-row">
+            <label><input type="color" id="accentColor" value="#a8ff35" /><span>Accent</span></label>
+            <label><input type="color" id="textColor" value="#f7f7f2" /><span>Text</span></label>
+            <label><input type="color" id="backgroundColor" value="#11131f" /><span>Scene</span></label>
+          </div>
+          <div class="section-title"><span>Animation</span></div>
+          <div class="segmented" id="animationMode">
+            <button class="active" data-animation="rise">Rise</button>
+            <button data-animation="fade">Fade</button>
+            <button data-animation="glitch">Glitch</button>
+          </div>
+        </div>
+
+        <div class="tab-content" id="sceneTab">
+          <div class="section-title"><span>Voxel world</span></div>
+          <div class="scene-options" id="sceneOptions">
+            <button class="active" data-scene="city">City</button>
+            <button data-scene="mountains">Mountains</button>
+            <button data-scene="tunnel">Tunnel</button>
+          </div>
+          <div class="setting-row"><label for="speedInput">Motion</label><div class="range-row"><input id="speedInput" type="range" min="0" max="100" value="52" /><span id="speedValue">52</span></div></div>
+          <div class="setting-row"><label for="glowInput">Glow</label><div class="range-row"><input id="glowInput" type="range" min="0" max="100" value="68" /><span id="glowValue">68</span></div></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="transport">
+      <button class="skip-button" id="restartButton" title="Restart">↤</button>
+      <button class="main-play" id="mainPlay" aria-label="Play">▶</button>
+      <button class="skip-button" id="forwardButton" title="Forward">↦</button>
+      <div class="transport-time"><b id="transportCurrent">0:00</b><span>/</span><span id="transportDuration">0:30</span></div>
+      <div class="timeline" id="timeline"><i id="timelineProgress"></i><b id="playhead"></b></div>
+      <button class="volume-button" id="volumeButton" title="Mute">◖</button>
+    </footer>
+
+    <audio id="audio"></audio>
+    <div class="toast" id="toast">Reel exported</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
